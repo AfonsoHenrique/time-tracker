@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { IS_HML } from '../lib/env'
 import { CONNECTION_KEY, clearConnection, readConnection, saveConnection, type DevOpsConnection } from './connection'
 
 const store = new Map<string, string>()
@@ -30,9 +31,10 @@ const connection: DevOpsConnection = {
 
 describe('conexão guardada no aparelho (ADR 0005, CA9)', () => {
   it('fica só no localStorage, numa chave do ambiente', () => {
-    expect(CONNECTION_KEY).toBe('ponto:devops')
+    const key = IS_HML ? 'ponto-hml:devops' : 'ponto:devops'
+    expect(CONNECTION_KEY).toBe(key)
     expect(saveConnection(connection)).toBe(true)
-    expect([...store.keys()]).toEqual(['ponto:devops'])
+    expect([...store.keys()]).toEqual([key])
     expect(readConnection()).toEqual(connection)
   })
 

@@ -18,8 +18,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - name: Build homologação
-        run: npm run build
+      - name: Testes e build de homologação
+        run: |
+          npm test
+          npm run build
         env:
           VITE_APP_ENV: hml
 
